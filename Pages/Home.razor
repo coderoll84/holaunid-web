@@ -1,0 +1,50 @@
+@page "/"
+
+<PageTitle>Hola UNID</PageTitle>
+
+<div class="hola">
+    <div class="icono" aria-hidden="true">👋</div>
+    <h1>Hola UNID</h1>
+    <p class="sub">Tendencias de Movilidad y Colaboración</p>
+
+    <label for="nombre">Nombre</label>
+    <input id="nombre" @bind="nombre" @bind:event="oninput"
+           @onkeydown="AlPresionarTecla" placeholder="Escribe tu nombre"
+           autocomplete="off" />
+
+    <button class="saludar" @onclick="Saludar" disabled="@string.IsNullOrWhiteSpace(nombre)">
+        Saludar
+    </button>
+
+    <p class="pie">Oscar López Osorio · Matrícula 00004638<br />
+        Blazor WebAssembly (.NET) · PWA publicada en Azure Static Web Apps</p>
+</div>
+
+@if (mostrarSaludo)
+{
+    <div class="fondo" @onclick="Cerrar">
+        <div class="aviso" role="alertdialog" aria-labelledby="tituloAviso" @onclick:stopPropagation="true">
+            <h2 id="tituloAviso">Saludo</h2>
+            <p>¡Hola, @nombre.Trim()! Bienvenido a mi primera aplicación publicada.</p>
+            <button @onclick="Cerrar">Aceptar</button>
+        </div>
+    </div>
+}
+
+@code {
+    private string nombre = "";
+    private bool mostrarSaludo;
+
+    // Este código C# se ejecuta en el navegador gracias a WebAssembly
+    private void Saludar()
+    {
+        if (!string.IsNullOrWhiteSpace(nombre)) mostrarSaludo = true;
+    }
+
+    private void AlPresionarTecla(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter") Saludar();
+    }
+
+    private void Cerrar() => mostrarSaludo = false;
+}

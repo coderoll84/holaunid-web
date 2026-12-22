@@ -1,0 +1,28 @@
+name: Publicar en Azure Static Web Apps
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Publicar la app Blazor WebAssembly
+        run: dotnet publish HolaUnidWeb.csproj -c Release -o publicacion
+
+      - name: Desplegar en Azure Static Web Apps (plan Free)
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          app_location: publicacion/wwwroot
+          skip_app_build: true
